@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.key
+*key.pem
+admin_credentials.txt
+/Day04/ex01/certs/
+/Day04/ex02/certs/
+/Day01/ex01/compareDB
+/Day02/ex00/myFind
+/Day02/ex01/myWc
+/Day02/ex02/myXargs
+*.test

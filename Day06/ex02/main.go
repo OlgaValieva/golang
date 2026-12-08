@@ -27,8 +27,8 @@ type Post struct {
 func adminPage(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("templates/adminPage.html", "templates/showAll.html")
 	if err != nil {
-		fmt.Println(err)
-		os.Exit(1)
+		http.Error(w, "Admin credentials unavailable", http.StatusServiceUnavailable)
+			return
 	}
 	db := DBConn()
 	var posts []Post
@@ -96,9 +96,9 @@ func homePage(w http.ResponseWriter, r *http.Request) {
 
 func DBConn() (db *pg.DB) {
 	db = pg.Connect(&pg.Options{
-		Database: "postgres",
-		User:     "olik",
-		Password: "",
+		Database: os.Getenv("DB_NAME"),
+		User:     os.Getenv("DB_USER"),
+		Password: os.Getenv("DB_PASSWORD"),
 	})
 	return db
 }
